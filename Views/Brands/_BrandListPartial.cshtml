@@ -1,0 +1,40 @@
+@model BrandIndexViewModel
+
+<div data-current-page="@Model.Pagination.CurrentPage">
+    @if (!Model.Brands.Any())
+    {
+        <div class="alert alert-info mb-0">
+            No brands match your search criteria.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Brands)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@(string.IsNullOrWhiteSpace(item.Description) ? "-" : item.Description)</td>
+                            <td class="text-end text-nowrap">
+                                <button type="button" class="btn btn-sm btn-outline-secondary btn-ajax-details" data-id="@item.Id">Details</button>
+                                <button type="button" class="btn btn-sm btn-outline-primary btn-ajax-edit" data-id="@item.Id">Edit</button>
+                                <button type="button" class="btn btn-sm btn-outline-danger btn-ajax-delete" data-id="@item.Id">Delete</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <partial name="_PaginationPartial" model="Model.Pagination" />
+    }
+</div>

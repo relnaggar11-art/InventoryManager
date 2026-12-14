@@ -1,0 +1,92 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="h3 mb-4">Dashboard</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card border-primary h-100">
+            <div class="card-body">
+                <h2 class="h6 text-muted text-uppercase mb-2">Total Products</h2>
+                <p class="display-6 fw-bold mb-0">@Model.TotalProducts</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card border-success h-100">
+            <div class="card-body">
+                <h2 class="h6 text-muted text-uppercase mb-2">Total Suppliers</h2>
+                <p class="display-6 fw-bold mb-0">@Model.TotalSuppliers</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card border-info h-100">
+            <div class="card-body">
+                <h2 class="h6 text-muted text-uppercase mb-2">Total Categories</h2>
+                <p class="display-6 fw-bold mb-0">@Model.TotalCategories</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card border-secondary h-100">
+            <div class="card-body">
+                <h2 class="h6 text-muted text-uppercase mb-2">Total Brands</h2>
+                <p class="display-6 fw-bold mb-0">@Model.TotalBrands</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h2 class="h5 mb-0">Low Stock Products (Stock &le; 5)</h2>
+        <a class="btn btn-sm btn-outline-primary" asp-controller="Products" asp-action="Index">View All Products</a>
+    </div>
+    <div class="card-body">
+        @if (!Model.LowStockProducts.Any())
+        {
+            <p class="text-muted mb-0">No low-stock products at the moment.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>SKU</th>
+                            <th>Quantity</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.LowStockProducts)
+                        {
+                            <tr>
+                                <td>@item.Name</td>
+                                <td><code>@item.SKU</code></td>
+                                <td>
+                                    @item.StockQuantity
+                                    @if (item.StockQuantity == 0)
+                                    {
+                                        <span class="badge bg-danger ms-1">Out of stock</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark ms-1">Low stock</span>
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <a class="btn btn-sm btn-outline-secondary" asp-controller="Products" asp-action="Details" asp-route-id="@item.Id">Details</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

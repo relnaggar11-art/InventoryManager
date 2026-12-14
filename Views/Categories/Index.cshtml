@@ -1,0 +1,59 @@
+@model CategoryIndexViewModel
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<div id="lookupPage"
+     data-list-url="@Url.Action("List", "Categories")"
+     data-create-url="@Url.Action("Create", "Categories")"
+     data-details-url="@Url.Action("Details", "Categories")"
+     data-edit-url="@Url.Action("Edit", "Categories")"
+     data-delete-url="@Url.Action("Delete", "Categories")"
+     data-entity-name="Category">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Categories</h1>
+        <button type="button" id="createLookupBtn" class="btn btn-primary">Create Category</button>
+    </div>
+
+    <div id="ajaxAlertContainer"></div>
+
+    <form id="lookupSearchForm" class="card card-body mb-4">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-9">
+                <label for="searchTermInput" class="form-label">Search by Name</label>
+                <input type="text" id="searchTermInput" name="searchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Search categories by name..." />
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-outline-primary flex-fill">Search</button>
+                <button type="button" id="clearSearchBtn" class="btn btn-outline-secondary">Reset</button>
+            </div>
+        </div>
+    </form>
+
+    <div id="loadingIndicator" class="d-none align-items-center text-primary mb-3">
+        <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+        <span>Loading...</span>
+    </div>
+
+    <div id="listContainer">
+        <partial name="_CategoryListPartial" model="Model" />
+    </div>
+</div>
+
+<div class="modal fade" id="lookupModal" tabindex="-1" aria-labelledby="lookupModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="lookupModalLabel">Category</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="lookupModalBody"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/lookup-ajax.js" asp-append-version="true"></script>
+}
